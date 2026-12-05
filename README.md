@@ -12,7 +12,7 @@ Every LLM in production fails you in one of three ways: it goes down, it hangs, 
 - **Daily budget cap.** When today's spend reaches the limit, calls stop before they hit the API.
 - **Report.** `php artisan llm-relay:report` shows calls, failure rate, latency, tokens and cost per model.
 
-It works with any OpenAI-compatible API (OpenAI, OpenRouter, Groq, DeepSeek, Ollama, LM Studio, vLLM) and with Google Gemini's native API.
+It works with any OpenAI-compatible API (OpenAI, OpenRouter, NVIDIA, Groq, DeepSeek, Ollama, LM Studio, vLLM) and with Google Gemini's native API.
 
 > Extracted from the LLM router behind [Raio-X de Vizinhança](https://raiox.werneck.dev.br), a neighborhood analysis product that chains several models and public data sources.
 
@@ -27,6 +27,7 @@ Add your keys to `.env` (comma-separated when you have more than one):
 
 ```dotenv
 OPENROUTER_KEYS=sk-or-first,sk-or-second
+NVIDIA_KEYS=nvapi-...
 GROQ_KEYS=gsk_...
 GEMINI_KEYS=AIza...
 
@@ -81,6 +82,7 @@ A profile is the order in which models are tried. Edit them in `config/llm-relay
 ```php
 'profiles' => [
     'fast' => [
+        ['provider' => 'nvidia', 'model' => 'nvidia/nemotron-3.5-lightning-30b-a3b', 'timeout' => 20],
         ['provider' => 'openrouter', 'model' => 'google/gemini-2.5-flash-lite', 'timeout' => 20],
         ['provider' => 'groq', 'model' => 'llama-3.3-70b-versatile', 'timeout' => 20],
         ['provider' => 'gemini', 'model' => 'gemini-2.5-flash', 'timeout' => 30],
@@ -89,6 +91,8 @@ A profile is the order in which models are tried. Edit them in `config/llm-relay
 ```
 
 For each model, every available key of its provider is tried before moving to the next model.
+
+Model names change often. Check each provider's catalog (for NVIDIA: `GET https://integrate.api.nvidia.com/v1/models`) before you fill in a profile, and read the provider's terms: some free tiers are meant for development, not production.
 
 ## Costs
 

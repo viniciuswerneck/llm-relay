@@ -23,6 +23,11 @@ return [
             'base_url' => 'https://openrouter.ai/api/v1',
             'keys' => array_filter(explode(',', (string) env('OPENROUTER_KEYS', ''))),
         ],
+        'nvidia' => [
+            'driver' => 'openai',
+            'base_url' => 'https://integrate.api.nvidia.com/v1',
+            'keys' => array_filter(explode(',', (string) env('NVIDIA_KEYS', ''))),
+        ],
         'groq' => [
             'driver' => 'openai',
             'base_url' => 'https://api.groq.com/openai/v1',
