@@ -1,7 +1,18 @@
 {
     "name": "viniciuswerneck/llm-relay",
     "description": "Production-grade LLM calls for Laravel: fallback between models, API key rotation, cooldowns, response cache, cost tracking and a daily budget cap.",
-    "keywords": ["laravel", "llm", "ai", "openai", "openrouter", "gemini", "groq", "deepseek", "fallback", "router"],
+    "keywords": [
+        "laravel",
+        "llm",
+        "ai",
+        "openai",
+        "openrouter",
+        "gemini",
+        "groq",
+        "deepseek",
+        "fallback",
+        "router"
+    ],
     "license": "MIT",
     "authors": [
         {
@@ -14,8 +25,7 @@
         "illuminate/support": "^11.0|^12.0|^13.0",
         "illuminate/http": "^11.0|^12.0|^13.0",
         "illuminate/cache": "^11.0|^12.0|^13.0",
-        "illuminate/console": "^11.0|^12.0|^13.0",
-        "guzzlehttp/guzzle": "^7.8"
+        "illuminate/console": "^11.0|^12.0|^13.0"
     },
     "require-dev": {
         "orchestra/testbench": "^9.0|^10.0|^11.0",
