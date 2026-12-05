@@ -1,0 +1,52 @@
+{
+    "name": "viniciuswerneck/llm-relay",
+    "description": "Production-grade LLM calls for Laravel: fallback between models, API key rotation, cooldowns, response cache, cost tracking and a daily budget cap.",
+    "keywords": ["laravel", "llm", "ai", "openai", "openrouter", "gemini", "groq", "deepseek", "fallback", "router"],
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Vinicius T. Werneck",
+            "homepage": "https://lab.werneck.dev.br"
+        }
+    ],
+    "require": {
+        "php": "^8.2",
+        "illuminate/support": "^11.0|^12.0|^13.0",
+        "illuminate/http": "^11.0|^12.0|^13.0",
+        "illuminate/cache": "^11.0|^12.0|^13.0",
+        "illuminate/console": "^11.0|^12.0|^13.0",
+        "guzzlehttp/guzzle": "^7.8"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^9.0|^10.0|^11.0",
+        "phpunit/phpunit": "^11.0|^12.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Werneck\\LlmRelay\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Werneck\\LlmRelay\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Werneck\\LlmRelay\\LlmRelayServiceProvider"
+            ],
+            "aliases": {
+                "LlmRelay": "Werneck\\LlmRelay\\Facades\\LlmRelay"
+            }
+        }
+    },
+    "scripts": {
+        "test": "phpunit"
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "config": {
+        "sort-packages": true
+    }
+}
