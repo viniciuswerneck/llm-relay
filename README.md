@@ -83,9 +83,8 @@ A profile is the order in which models are tried. Edit them in `config/llm-relay
 'profiles' => [
     'fast' => [
         ['provider' => 'nvidia', 'model' => 'nvidia/nemotron-3.5-lightning-30b-a3b', 'timeout' => 20],
-        ['provider' => 'openrouter', 'model' => 'google/gemini-2.5-flash-lite', 'timeout' => 20],
+        ['provider' => 'openrouter', 'model' => 'google/gemini-3.5-flash-lite', 'timeout' => 20],
         ['provider' => 'groq', 'model' => 'llama-3.3-70b-versatile', 'timeout' => 20],
-        ['provider' => 'gemini', 'model' => 'gemini-2.5-flash', 'timeout' => 30],
     ],
 ],
 ```
@@ -116,7 +115,7 @@ php artisan llm-relay:report --days=7
 +------------------------------------------+-------+----------+-------------+--------+-------------+
 | Model                                    | Calls | Failures | Avg latency | Tokens | Cost        |
 +------------------------------------------+-------+----------+-------------+--------+-------------+
-| openrouter:google/gemini-2.5-flash-lite  | 412   | 2.4%     | 1840 ms     | 391,204| US$ 0.0712  |
+| openrouter:google/gemini-3.5-flash-lite  | 412   | 2.4%     | 1840 ms     | 391,204| US$ 0.0712  |
 | groq:llama-3.3-70b-versatile             | 10    | 0%       | 650 ms      | 8,120  | US$ 0.0000  |
 +------------------------------------------+-------+----------+-------------+--------+-------------+
 Period: 7 day(s) · Cache hits: 133 · Total cost: US$ 0.0712

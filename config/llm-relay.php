@@ -70,12 +70,13 @@ return [
 
     'profiles' => [
         'fast' => [
-            ['provider' => 'openrouter', 'model' => 'google/gemini-2.5-flash-lite', 'timeout' => 20],
+            ['provider' => 'nvidia', 'model' => 'nvidia/nemotron-3.5-lightning-30b-a3b', 'timeout' => 20],
+            ['provider' => 'openrouter', 'model' => 'google/gemini-3.5-flash-lite', 'timeout' => 20],
             ['provider' => 'groq', 'model' => 'llama-3.3-70b-versatile', 'timeout' => 20],
-            ['provider' => 'gemini', 'model' => 'gemini-2.5-flash', 'timeout' => 30],
         ],
         'reasoning' => [
-            ['provider' => 'openrouter', 'model' => 'google/gemini-2.5-pro', 'timeout' => 90],
+            ['provider' => 'nvidia', 'model' => 'nvidia/nemotron-3-ultra-550b-a55b', 'timeout' => 90],
+            ['provider' => 'openrouter', 'model' => 'google/gemini-3.8-flash', 'timeout' => 60],
             ['provider' => 'deepseek', 'model' => 'deepseek-chat', 'timeout' => 60],
         ],
     ],
@@ -134,7 +135,7 @@ return [
     | when the provider does not report it (OpenRouter reports it). Fill in
     | the current prices of the models you use; unknown models cost null.
     |
-    | 'gemini-2.5-flash' => ['input' => 0.00, 'output' => 0.00],
+    | 'llama-3.3-70b-versatile' => ['input' => 0.00, 'output' => 0.00],
     |
     */
 
